@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "OFFSET gives starting index zero. DATA and EXAMPLE give 1 and 1 for the zeroth and first coefficients.",
+      "clause": "initial-coefficients",
+      "conclusion": "The series is normalized at the two indices that precede the enforcing degree of the recurrence.",
+      "definitions": "PowerSeries.coeff j A extracts the ordinary degree-j coefficient of A.",
+      "dependencies": "OEIS revision 12, DATA, EXAMPLE and OFFSET. The coefficient operator is from Mathlib PowerSeries.",
+      "hypotheses": "Both seed equalities are imposed before applying the diagonal equation and the conjecture.",
+      "nonvacuity": "Hanna’s b-file begins with 0 1 and 1 1. The pinned generating_equation theorem realizes these coefficients in a full series.",
+      "quantifiers": "For any integer formal power series A, the two conditions apply at the fixed indices zero and one.",
+      "scope_and_credit": "The values are stated by Hanna’s original sequence entry. They select the sequence referred to by its third comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first enforced equation is at n=2. Expanding it with the specified seeds gives 4a(2)+2=3a(2)+3 and hence a(2)=1.",
+      "clause": "diagonal-equation",
+      "conclusion": "The Lean equality has the same exponents, coefficient index, scalar multipliers and orientation as FORMULA (1).",
+      "definitions": "A ^ n and A ^ (n + 1) are ordinary formal-series powers. The degree n comes from the same index in both coefficients.",
+      "dependencies": "OEIS revision 12, NAME and FORMULA (1), and Mathlib multiplication, power and coefficient extraction for integral power series.",
+      "hypotheses": "The base coefficient equalities accompany the family of diagonal equations. The scalar n and n−1 are computed over the integers.",
+      "nonvacuity": "At each n greater than one, the difference of the two sides has coefficient n²−(n−1)(n+1)=1 on a(n). It recursively determines an integer coefficient from earlier coefficients. I also compiled the existence and uniqueness statement for the exact target predicate.",
+      "quantifiers": "A single series A must satisfy the equation at every natural index n greater than one.",
+      "scope_and_credit": "Hanna’s A397241 defines the sequence by this equation and its initial coefficients. The formulas relating A397242 and A397243 are additional descriptions of related sequences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target applies from n=3 onward. The source begins with a(2)=1 and a(3)=11.",
+      "clause": "modulo-four",
+      "conclusion": "The integer remainder is 3, which is equivalent to the stated congruence modulo 4.",
+      "definitions": "PowerSeries.coeff n A is a(n). For positive divisor 4, Lean’s integer remainder is the representative in 0 through 3.",
+      "dependencies": "OEIS revision 12, COMMENTS item 3, and the revision 3 addition. Lean uses integer remainder after extracting the coefficient.",
+      "hypotheses": "The premise is precisely the normalization and diagonal equation. Uniqueness identifies any admissible A with the sequence in the source.",
+      "nonvacuity": "The unique normalized integer series exists. Hanna’s b-file has a(3)=11 and a(4)=191, consistent with the first two required remainders.",
+      "quantifiers": "Every series satisfying the normalization and equation is covered at every integer index n>2, represented by natural n with 2<n.",
+      "scope_and_credit": "Paul D. Hanna added this sentence on June 19, 2026. The approval in revision 12 is dated June 20. The pinned TrureTuring theorem provides the later formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ffb36cfaf0a44c2d3c80965478b88e3c4b3eb0a9fd75f5ff9f7509a9d07a6c61",
+  "repository": "lean4human/L4H-20261208-220537-2BD5-oeis-a397241-mod-four",
+  "reviewer_operation": "site-review-OzYVjFGjL_-Tgs4XtHztJ44BbECV1iSi3e3MGGaYrd4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the OEIS revision history and the approved internal entry. Revision 3 adds the three conjectures under Paul D. Hanna’s name, and approved revision 12 keeps the modulo-four sentence third. The entry’s generating-series convention, diagonal equation, and initial values are reproduced in the frozen manuscript and the Lean definition. The multiplier on the next coefficient is one, so the normalized equation defines one integer sequence. The conclusion specifies exactly n>2 and residue 3 modulo 4. The Chinese publication text preserves the same formula, assumptions, authorship, and range.",
+  "source_digest": "980e9b3cd98ed6ce089ac1834b75d7b3a7fe7a742017fc8a8a727d6d7442e6bc",
+  "target_id": "proposition"
+}
