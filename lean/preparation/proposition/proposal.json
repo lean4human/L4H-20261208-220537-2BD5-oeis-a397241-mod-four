@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "specified by $a(0)=a(1)=1$",
+      "id": "initial-coefficients",
+      "lean_fragment": "PowerSeries.coeff 0 A = 1 ∧\n    PowerSeries.coeff 1 A = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n[x^n]A(x)^n=(n-1)[x^n]A(x)^{n+1}\\qquad (n>1).",
+      "id": "diagonal-equation",
+      "lean_fragment": "∀ n : ℕ, 1 < n →\n      (n : ℤ) * PowerSeries.coeff n (A ^ n) =\n        ((n : ℤ) - 1) * PowerSeries.coeff n (A ^ (n + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanna conjectured that for every integer $n>2$,\n$$\na(n)\\equiv 3\\pmod 4.\n$$",
+      "id": "modulo-four",
+      "lean_fragment": "∀ A : PowerSeries ℤ, hannaA397241IsSeries A →\n    ∀ n : ℕ, 2 < n → PowerSeries.coeff n A % 4 = 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b8f6be764c51a7d0f996674025203fecf393e688",
+  "reading": {
+    "en": {
+      "contribution": "The target uses the original initial coefficients and equation to specify the ordinary integer series. It states that every coefficient of degree at least three has remainder three modulo four.",
+      "credit": "Paul D. Hanna added the conjecture to OEIS A397241 on June 19, 2026 in revision 3. Revision 12 approved the entry on June 20. A later TrureTuring proof is pinned at 6daa4c1eb7e4b9bf2fc02d74c90caca6805d2a29.",
+      "motivation": "Hanna asks for the residue of the coefficients of A397241 modulo four. Its defining equation compares two diagonal coefficients with powers that grow with the index.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 0} a(n)x^n$ be the normalized ordinary formal power series over $\\mathbb Z$ specified by $a(0)=a(1)=1$ and\n$$\nn[x^n]A(x)^n=(n-1)[x^n]A(x)^{n+1}\\qquad (n>1).\n$$\nHanna conjectured that for every integer $n>2$,\n$$\na(n)\\equiv 3\\pmod 4.\n$$",
+      "title": "Paul D. Hanna’s modulo 4 conjecture for OEIS A397241"
+    },
+    "zh": {
+      "contribution": "目标沿用原条目的初值和定义式，断言整数系数的普通形式幂级数从三次项起每个系数除以 4 的余数为 3。",
+      "credit": "Paul D. Hanna 于 2026 年 6 月 19 日在 OEIS A397241 第 3 版加入这句猜想，第 12 版于 6 月 20 日批准条目。后续 TrureTuring 的 Lean 证明固定于 6daa4c1eb7e4b9bf2fc02d74c90caca6805d2a29。",
+      "motivation": "Hanna 猜测 A397241 系数在模 4 下的余数。定义式比较两个幂的对角系数，幂指数随下标增长。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 0} a(n)x^n$ 为整数系数的普通形式幂级数，由初值 $a(0)=a(1)=1$ 和下式确定\n$$\nn[x^n]A(x)^n=(n-1)[x^n]A(x)^{n+1}\\qquad (n>1).\n$$\nHanna 猜想，对每个大于 $2$ 的整数 $n$，都有\n$$\na(n)\\equiv 3\\pmod 4.\n$$",
+      "title": "Paul D. Hanna 关于 OEIS A397241 的模 4 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-220537-2BD5-oeis-a397241-mod-four",
+  "review_scope": {
+    "boundary_cases": "The equation starts at n=2 and the congruence starts at n=3. The given seeds are both one, and the equation yields a(2)=1.",
+    "correspondence": {
+      "conclusion": "The ordinary coefficient a(n) is congruent to 3 modulo 4 at every n>2.",
+      "correspondence": "The formal series is uniquely determined by its seeds and diagonal equation. Its degree-n coefficient is precisely the a(n) appearing in the cited conjecture.",
+      "definitions": "NAME and FORMULA (1) give the defining diagonal equation for the ordinary generating series. DATA, EXAMPLE and OFFSET identify the coefficients a(0)=a(1)=1.",
+      "hypotheses": "For an integer formal power series, require constant and linear coefficients one and the stated equality at every degree n>1.",
+      "reviewer": "site-review-OzYVjFGjL_-Tgs4XtHztJ44BbECV1iSi3e3MGGaYrd4",
+      "scope": "This is the third comment in the approved entry. All-term oddness, the modulo-three conjecture and the normalized factorial-square limit appear in separate comments.",
+      "source_statement": "OEIS A397241, approved revision 12, COMMENTS item 3: Conjecture: a(n) == 3 (mod 4) for n > 2."
+    },
+    "dependencies": "OEIS A397241 revision 12 and its revision history supply the source. Mathlib supplies PowerSeries. The existence and uniqueness audit uses the pinned DiagonalPowerRatioAllOdd module.",
+    "domains": "A is in ℤ[[x]]. The series index, the extracted degree and the exponents range over natural numbers. Remainders are taken in ℤ.",
+    "nonvacuity": "The coefficient multiplier at each constrained degree is one. Independent Lean compilation verified existence and uniqueness using generating_equation and generating_unique for the exact frozen predicate.",
+    "preparer": "site-publication-b8f6be764c51a7d0f996674025203fecf393e688",
+    "reviewer": "site-review-OzYVjFGjL_-Tgs4XtHztJ44BbECV1iSi3e3MGGaYrd4",
+    "source_sha256": "980e9b3cd98ed6ce089ac1834b75d7b3a7fe7a742017fc8a8a727d6d7442e6bc",
+    "target_digest": "0f975ce41aaa91368768fbeb159ac92281bde9811a1387c9782e5cec9b8bcbfb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A397241, COMMENTS, third line, “Conjecture: a(n) == 3 (mod 4) for n > 2.” Paul D. Hanna added it in revision #3 on June 19, 2026. It appears with the same wording in approved revision #12.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the modulo 4 conjecture in OEIS A397241. TrureTuring proved it in D5.S1.Recurrence.Residue.DiagonalPowerRatioModTwelve.hanna_conjecture_mod_four at 6daa4c1eb7e4b9bf2fc02d74c90caca6805d2a29.",
+    "revision": "b8f6be764c51a7d0f996674025203fecf393e688",
+    "sha256": "980e9b3cd98ed6ce089ac1834b75d7b3a7fe7a742017fc8a8a727d6d7442e6bc"
+  },
+  "source_digest": "980e9b3cd98ed6ce089ac1834b75d7b3a7fe7a742017fc8a8a727d6d7442e6bc",
+  "sources": {
+    "README.md": {
+      "sha256": "980e9b3cd98ed6ce089ac1834b75d7b3a7fe7a742017fc8a8a727d6d7442e6bc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Basic\n\n/-- The normalized ordinary generating-series equation of OEIS A397241. -/\ndef hannaA397241IsSeries (A : PowerSeries ℤ) : Prop :=\n  PowerSeries.coeff 0 A = 1 ∧\n    PowerSeries.coeff 1 A = 1 ∧\n    ∀ n : ℕ, 1 < n →\n      (n : ℤ) * PowerSeries.coeff n (A ^ n) =\n        ((n : ℤ) - 1) * PowerSeries.coeff n (A ^ (n + 1))\n\n/-- The modulo 4 conjecture in the third comment of OEIS A397241. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ, hannaA397241IsSeries A →\n    ∀ n : ℕ, 2 < n → PowerSeries.coeff n A % 4 = 3\n",
+    "state": "preparing",
+    "target_digest": "0f975ce41aaa91368768fbeb159ac92281bde9811a1387c9782e5cec9b8bcbfb"
+  },
+  "target_id": "proposition"
+}
