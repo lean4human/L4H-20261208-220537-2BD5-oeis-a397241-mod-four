@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-220537-2BD5-oeis-a397241-mod-four",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 0} a(n)x^n$ be the normalized ordinary formal power series over $\\mathbb Z$ specified by $a(0)=a(1)=1$ and\n$$\nn[x^n]A(x)^n=(n-1)[x^n]A(x)^{n+1}\\qquad (n>1).\n$$\nHanna conjectured that for every integer $n>2$,\n$$\na(n)\\equiv 3\\pmod 4.\n$$",
+          "title": "Paul D. Hanna’s modulo 4 conjecture for OEIS A397241",
+          "value": "The congruence determines every ordinary coefficient of degree at least three modulo four for a series defined by a coefficient equation whose exponents grow with the degree."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 0} a(n)x^n$ 为整数系数的普通形式幂级数，由初值 $a(0)=a(1)=1$ 和下式确定\n$$\nn[x^n]A(x)^n=(n-1)[x^n]A(x)^{n+1}\\qquad (n>1).\n$$\nHanna 猜想，对每个大于 $2$ 的整数 $n$，都有\n$$\na(n)\\equiv 3\\pmod 4.\n$$",
+          "title": "Paul D. Hanna 关于 OEIS A397241 的模 4 猜想",
+          "value": "这条同余确定了该普通生成级数从三次项起每个系数除以 4 的余数。定义级数的系数方程中，幂指数随所取系数的次数增长。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A397241, COMMENTS, third line, “Conjecture: a(n) == 3 (mod 4) for n > 2.” Paul D. Hanna added it in revision #3 on June 19, 2026. It appears with the same wording in approved revision #12.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the modulo 4 conjecture in OEIS A397241. TrureTuring proved it in D5.S1.Recurrence.Residue.DiagonalPowerRatioModTwelve.hanna_conjecture_mod_four at 6daa4c1eb7e4b9bf2fc02d74c90caca6805d2a29.",
+        "revision": "b8f6be764c51a7d0f996674025203fecf393e688",
+        "sha256": "980e9b3cd98ed6ce089ac1834b75d7b3a7fe7a742017fc8a8a727d6d7442e6bc"
+      },
+      "state": "preparing",
+      "target_digest": "0f975ce41aaa91368768fbeb159ac92281bde9811a1387c9782e5cec9b8bcbfb"
+    }
+  }
 }
