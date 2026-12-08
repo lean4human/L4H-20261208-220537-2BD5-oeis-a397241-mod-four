@@ -24,6 +24,30 @@
           "value": "这条同余确定了该普通生成级数从三次项起每个系数除以 4 的余数。定义级数的系数方程中，幂指数随所取系数的次数增长。"
         }
       },
+      "review": {
+        "boundary_cases": "The equation starts at n=2 and the congruence starts at n=3. The given seeds are both one, and the equation yields a(2)=1.",
+        "correspondence": {
+          "conclusion": "The ordinary coefficient a(n) is congruent to 3 modulo 4 at every n>2.",
+          "correspondence": "The formal series is uniquely determined by its seeds and diagonal equation. Its degree-n coefficient is precisely the a(n) appearing in the cited conjecture.",
+          "definitions": "NAME and FORMULA (1) give the defining diagonal equation for the ordinary generating series. DATA, EXAMPLE and OFFSET identify the coefficients a(0)=a(1)=1.",
+          "hypotheses": "For an integer formal power series, require constant and linear coefficients one and the stated equality at every degree n>1.",
+          "reviewer": "site-review-OzYVjFGjL_-Tgs4XtHztJ44BbECV1iSi3e3MGGaYrd4",
+          "scope": "This is the third comment in the approved entry. All-term oddness, the modulo-three conjecture and the normalized factorial-square limit appear in separate comments.",
+          "source_statement": "OEIS A397241, approved revision 12, COMMENTS item 3: Conjecture: a(n) == 3 (mod 4) for n > 2."
+        },
+        "dependencies": "OEIS A397241 revision 12 and its revision history supply the source. Mathlib supplies PowerSeries. The existence and uniqueness audit uses the pinned DiagonalPowerRatioAllOdd module.",
+        "domains": "A is in ℤ[[x]]. The series index, the extracted degree and the exponents range over natural numbers. Remainders are taken in ℤ.",
+        "evidence": {
+          "audit_sha256": "46a4c0db110cb9e52791fdebebda1c953e1cc62c25c395c3285f3a5236c0e1bb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ffb36cfaf0a44c2d3c80965478b88e3c4b3eb0a9fd75f5ff9f7509a9d07a6c61"
+        },
+        "nonvacuity": "The coefficient multiplier at each constrained degree is one. Independent Lean compilation verified existence and uniqueness using generating_equation and generating_unique for the exact frozen predicate.",
+        "preparer": "site-publication-b8f6be764c51a7d0f996674025203fecf393e688",
+        "reviewer": "site-review-OzYVjFGjL_-Tgs4XtHztJ44BbECV1iSi3e3MGGaYrd4",
+        "source_sha256": "980e9b3cd98ed6ce089ac1834b75d7b3a7fe7a742017fc8a8a727d6d7442e6bc",
+        "target_digest": "0f975ce41aaa91368768fbeb159ac92281bde9811a1387c9782e5cec9b8bcbfb"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "b8f6be764c51a7d0f996674025203fecf393e688",
         "sha256": "980e9b3cd98ed6ce089ac1834b75d7b3a7fe7a742017fc8a8a727d6d7442e6bc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0f975ce41aaa91368768fbeb159ac92281bde9811a1387c9782e5cec9b8bcbfb"
     }
   }
